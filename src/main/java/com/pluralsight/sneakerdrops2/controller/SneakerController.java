@@ -1,6 +1,7 @@
 package com.pluralsight.sneakerdrops2.controller;
 
 import com.pluralsight.sneakerdrops2.model.Sneaker;
+import com.pluralsight.sneakerdrops2.services.Sneakerservice;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,15 +15,16 @@ import java.util.List;
 @RequestMapping("/sneakers")
 public class SneakerController {
 
-    @GetMapping
-    public List<Sneaker> getAll() {
-        List<Sneaker> sneakers = new ArrayList<>();
-        sneakers.add(new Sneaker(1,"nike","Air Maz 90",new BigDecimal("130.00")));
-        sneakers.add(new Sneaker(2,"nike","Air Jordan 1 High",new BigDecimal("180.00")));
-        sneakers.add(new Sneaker(3,"Lacoste ","carnaby",new BigDecimal("100.00")));
-        sneakers.add(new Sneaker(4,"New Balance","990",new BigDecimal("200.00")));
-        sneakers.add(new Sneaker(5,"Fila","Disruptor",new BigDecimal("150.00")));
-                return sneakers;
+        private final Sneakerservice sneakerService;
+
+    public SneakerController( Sneakerservice sneakerService1) {
+        this.sneakerService = sneakerService1;
+        }
+
+        @GetMapping
+        public List<Sneaker> getAll() {
+            return sneakerService.getAll();
+        }
 
     }
-}
+
