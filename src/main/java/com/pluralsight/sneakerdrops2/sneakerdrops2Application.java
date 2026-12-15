@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SneakerDrops2Application {
+public class sneakerdrops2Application {
 
     public static void main(String[] args) {
-        SpringApplication.run(SneakerDrops2Application.class, args);
+        SpringApplication.run(sneakerdrops2Application.class, args);
     }
 
 }
