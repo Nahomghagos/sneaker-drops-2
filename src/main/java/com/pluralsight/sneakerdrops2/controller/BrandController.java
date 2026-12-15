@@ -15,7 +15,8 @@ import java.util.List;
 public class BrandController {
 
     @GetMapping
-    public List<Brand> getAll() {List<Brand> brands = new ArrayList<>();
+    public List<Brand> getAll() {
+        List<Brand> brands = new ArrayList<>();
         brands.add(new Brand(1, "Nike", new Headquarters("Beaverton", "United States")));
         brands.add(new Brand(2, "Lacoste", new Headquarters("Paris", "France")));
         brands.add(new Brand(3, "New Balance", new Headquarters("Boston", "United States")));
